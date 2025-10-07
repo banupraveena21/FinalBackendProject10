@@ -1,0 +1,24 @@
+{% extends 'core/base.html' %}
+{% block content %}
+  <h2>Menu</h2>
+  {% for category in categories %}
+    <h3>{{ category.name }}</h3>
+    <div class="row">
+      {% for item in category.items.all %}
+        <div class="col-md-4 mb-3">
+          <div class="card">
+            {% if item.image %}
+              <img src="{{ item.image.url }}" class="card-img-top" alt="{{ item.name }}">
+            {% endif %}
+            <div class="card-body">
+              <h5 class="card-title">{{ item.name }}</h5>
+              <p class="card-text">{{ item.description|truncatechars:100 }}</p>
+              <p><strong>₹ {{ item.price }}</strong></p>
+              <a href="{% url 'orders:add_to_cart' item.id %}" class="btn btn-primary">Add to Cart</a>
+            </div>
+          </div>
+        </div>
+      {% endfor %}
+    </div>
+  {% endfor %}
+{% endblock %}
